@@ -4,3 +4,4 @@ __pycache__/
 raw_store/
 index_store/
 *.egg-info/
+.DS_Store
