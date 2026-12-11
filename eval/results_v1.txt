@@ -1,0 +1,71 @@
+ok   What's the maximum modulation efficiency of DSB full carrier AM, and w rank 1
+ok   What happens to an AM signal if it's over-modulated, i.e. the modulati rank 1
+ok   How do you generate single sideband using the phase shift method?      rank 2
+ok   How do I estimate the bandwidth of an FM signal using Carson's rule?   rank 2
+ok   When is angle modulation considered narrowband, and what does the sign rank 1
+ok   How do FM demodulators recover the message signal?                     rank 1
+ok   What condition does a pulse have to satisfy to get zero inter-symbol i rank 1
+ok   What is the absolute bandwidth of a raised cosine pulse with roll-off  rank 1
+ok   What's the power spectral density of additive white Gaussian noise?    rank 1
+ok   What transfer function maximises the output SNR of a matched filter?   rank 1
+ok   How is the entropy of a discrete source defined?                       rank 1
+ok   At what probability is the entropy of a binary source at its maximum?  rank 1
+ok   What does mutual information measure and how is it calculated?         rank 1
+ok   What is the prefix condition for a code and why does it matter?        rank 1
+ok   What does the Kraft inequality say about codeword lengths?             rank 1
+ok   How do you calculate the coding efficiency of a source code?           rank 1
+ok   What is the general expression for a digital modulation waveform?      rank 1
+ok   What's the bandwidth of a band-pass modulated signal with raised cosin rank 1
+ok   How does binary FSK represent ones and zeros?                          rank 1
+ok   Why would you use offset QPSK instead of normal QPSK?                  rank 1
+ok   What is error vector magnitude?                                        rank 1
+ok   How does the squaring loop recover the carrier phase for BPSK?         rank 1
+ok   What are the parts of a phase locked loop and how does it track the ph rank 4
+ok   How does CDMA let multiple users share the same frequency at the same  rank 1
+ok   Why is mixer gain actually a loss, and what's typical for a diode mixe rank 1
+ok   What happens if you keep increasing the LO drive power into a mixer?   rank 1
+ok   Why do the RF and LO signals leak through to the IF port of a mixer?   rank 1
+ok   What is frequency pushing in an oscillator?                            rank 1
+ok   What causes frequency pulling in an oscillator and how is it specified rank 1
+ok   How is oscillator phase noise specified?                               rank 1
+ok   What are spurs and what does dBc mean?                                 rank 1
+ok   How do you convert a power in watts to dBm?                            rank 1
+ok   If I combine a 6 dBm and a 10 dBm signal, what's the total power?      rank 1
+ok   Why are S-parameters used at high frequencies instead of voltages and  rank 1
+ok   How are the incident and reflected wave intensities defined for S-para rank 2
+ok   What is the third order intercept point of an amplifier?               rank 2
+ok   Which third order intermodulation products fall close to the wanted si rank 1
+ok   How is amplifier efficiency defined?                                   rank 1
+ok   What's the difference between a Butterworth and a Chebyshev filter res rank 1
+ok   What is group delay, and why does non-linear phase cause dispersion?   rank 1
+ok   How do I calculate the normalised frequency parameter for the filter a rank 1
+ok   What does insertion loss mean on a filter spec sheet?                  rank 1
+ok   What's the formula for the thermal noise voltage of a resistor?        rank 1
+ok   How do you find the overall noise figure of cascaded stages?           rank 1
+ok   How are noise temperature and noise figure related?                    rank 1
+ok   What is the antenna G/T ratio?                                         rank 1
+ok   What are the advantages of a direct conversion receiver?               rank 1
+ok   Where is the image frequency for high-side versus low-side tuning?     rank 1
+ok   Why is the image frequency a problem and how is it rejected?           rank 1
+ok   How does a superheterodyne receiver work?                              rank 1
+ok   Why would a receiver use a bank of selectable preselector filters?     rank 1
+ok   What is a dual conversion receiver and why use two IF stages?          rank 1
+ok   What does the 1 dB compression point on an amplifier spec sheet tell y rank 2
+ok   How much higher than the 1 dB compression point is a mixer's third ord rank 1
+
+EGB342: 54 answerable questions
+  candidate recall (anywhere in fused list): 100%
+  hit@5 before rerank: 98%
+  hit@5 after rerank:  100%   MRR 0.94
+
+6 unanswerable questions (top reranker score)
+  -5.33  How does a Kalman filter estimate the state of a system?
+  -6.26  How does OFDM split a channel into orthogonal subcarriers?
+  -6.05  How does the Viterbi algorithm decode a convolutional code?
+  -3.39  How do I use a Smith chart to design an impedance matching network?
+  -2.85  How does frequency hopping spread spectrum avoid interference?
+  -1.45  How do you use stability circles to check if an amplifier will oscilla
+
+  answerable top scores:   min -1.23  median +3.36
+  unanswerable top scores: max -1.45  median -4.36
+  clean split: a threshold near -1.34 separates them

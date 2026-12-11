@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+raw_store/
+index_store/
+*.egg-info/

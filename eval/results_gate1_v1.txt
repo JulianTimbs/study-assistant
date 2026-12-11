@@ -1,0 +1,24 @@
+MISS How is the entropy of a discrete source defined?                       fused #6, cut by rerank/budget
+      got: week_04/slides/EGB342_Lecture_4.pdf p.26
+
+EGB342: 54 answerable questions   (rerank mode: gate)
+  candidate recall (anywhere in fused list): 100%
+  hit@5: 98%   MRR 0.87
+  time per question: mean 4.6s, max 11.8s
+
+6 unanswerable questions (top reranker score)
+  -6.19  How does a Kalman filter estimate the state of a system?
+  -8.05  How does OFDM split a channel into orthogonal subcarriers?
+  -6.03  How does the Viterbi algorithm decode a convolutional code?
+  -8.60  How do I use a Smith chart to design an impedance matching network?
+  -3.66  How does frequency hopping spread spectrum avoid interference?
+  -1.47  How do you use stability circles to check if an amplifier will oscilla
+
+  answerable top scores:   min -2.28  median +3.11
+  unanswerable top scores: max -1.47  median -6.11
+  groups overlap: 1 answerable question(s) score at or below the worst unanswerable one
+
+  coverage check (refuse < -1.50, low confidence < +0.00):
+    answerable:   1 wrongly refused, 3 flagged low confidence
+    unanswerable: 5 of 6 refused, 1 flagged low confidence
+    wrongly refused: What does mutual information measure and how is it calculated?

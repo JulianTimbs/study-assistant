@@ -1,0 +1,200 @@
+# EGB342 HARD retrieval eval: questions phrased the way you'd actually ask them.
+# Same format as EGB342_v2.yaml. `source` is the path under raw_store/EGB342/,
+# `page` is the PDF page; any listed location counts as a hit.
+# Expect lower scores than the easy set: that's the point.
+unit: EGB342
+questions:
+
+  # --- Paraphrased: asked the way you'd ask, without the slide's wording ---
+  - q: "Why does FM need so much more bandwidth than AM?"
+    expect:
+      - {source: "week_02/slides/EGB342_Lecture2.pdf", page: 19}
+      - {source: "week_02/slides/EGB342_Lecture2.pdf", page: 30}
+      - {source: "week_02/slides/EGB342_Lecture2.pdf", page: 45}
+  - q: "Is BPSK actually better than on-off keying for the same Eb/N0?"
+    expect:
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 34}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 40}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 25}
+  - q: "Why would you choose a bigger roll-off factor for pulse shaping, and what does it cost?"
+    expect:
+      - {source: "week_03/slides/EGB342_Lecture 3.pdf", page: 27}
+      - {source: "week_03/slides/EGB342_Lecture 3.pdf", page: 28}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 9}
+  - q: "What goes wrong if my receiver's local carrier is a bit out of phase with the incoming one?"
+    expect:
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 22}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 23}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 24}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 26}
+      - {source: "week_01/slides/EGB342_Lecture1.pdf", page: 21}
+  - q: "How is a correlator receiver related to a matched filter?"
+    expect:
+      - {source: "week_03/slides/EGB342_Lecture 3.pdf", page: 60}
+      - {source: "week_03/slides/EGB342_Lecture 3.pdf", page: 44}
+  - q: "Is Huffman coding always better than Shannon-Fano?"
+    expect:
+      - {source: "week_05/slides/EGB342_Lecture_5.pdf", page: 23}
+  - q: "Two Huffman codes have the same average length; why might I still prefer one of them?"
+    expect:
+      - {source: "week_05/slides/EGB342_Lecture_5.pdf", page: 29}
+      - {source: "week_05/slides/EGB342_Lecture_5.pdf", page: 30}
+      - {source: "week_05/slides/EGB342_Lecture_5.pdf", page: 31}
+      - {source: "week_05/slides/EGB342_Lecture_5.pdf", page: 32}
+  - q: "Why can't I just keep increasing the filter order to get a sharper cutoff?"
+    expect:
+      - {source: "week_09/slides/EGB342_Filters.pdf", page: 22}
+  - q: "What's the catch with a zero-IF receiver?"
+    expect:
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 5}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 6}
+  - q: "Why would a receiver convert up to a higher IF instead of down?"
+    expect:
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 33}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 34}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 35}
+  - q: "How do TDMA and CDMA differ in how users share the channel?"
+    expect:
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 52}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 53}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 54}
+  - q: "Why is plain QPSK a problem with a non-linear power amplifier?"
+    expect:
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 60}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 61}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 64}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 59}
+  - q: "Why does a coherent receiver need the carrier phase when a non-coherent one doesn't?"
+    expect:
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 4}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 5}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 6}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 31}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 32}
+  - q: "What sets the weakest signal a receiver can pick up?"
+    expect:
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 2}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 2}
+
+  # --- Abbreviations and shorthand ---
+  - q: "IP3 vs P1dB on an amp datasheet, what's the difference?"
+    expect:
+      - {source: "week_09/slides/Amplifier spec sheet.pdf", page: 2}
+      - {source: "week_09/slides/EGB342_Amplifiers.pdf", page: 9}
+      - {source: "week_09/slides/EGB342_Amplifiers.pdf", page: 10}
+      - {source: "week_09/slides/EGB342_Amplifiers.pdf", page: 11}
+  - q: "NF of a cascade: does the 2nd stage matter much if stage 1 has lots of gain?"
+    expect:
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 12}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 13}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 14}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 15}
+  - q: "Superhet IF filter: why does it have to be so selective?"
+    expect:
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 18}
+  - q: "DSB-SC vs DSB-FC: efficiency and how you demod each"
+    expect:
+      - {source: "week_01/slides/EGB342_Lecture1.pdf", page: 42}
+      - {source: "week_01/slides/EGB342_Lecture1.pdf", page: 30}
+      - {source: "week_01/slides/EGB342_Lecture1.pdf", page: 37}
+  - q: "High-side vs low-side LO: pros and cons?"
+    expect:
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 13}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 14}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 15}
+  - q: "PLL steady-state error after a phase step?"
+    expect:
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 40}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 41}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 42}
+      - {source: "week_07/slides/EB342_lecture_7-1.pdf", page: 39}
+
+  # --- Problem-style: numbers in, answer out ---
+  - q: "A superhet with a 10.7 MHz IF is tuned to 100 MHz with high-side LO. Where's the image?"
+    expect:
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 26}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 28}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 29}
+  - q: "How many bits of information does an event with probability 1/8 carry?"
+    expect:
+      - {source: "week_04/slides/EGB342_Lecture_4.pdf", page: 11}
+      - {source: "week_04/slides/EGB342_Lecture_4.pdf", page: 12}
+      - {source: "week_04/slides/EGB342_Lecture_4.pdf", page: 13}
+  - q: "What's the entropy of a fair six-sided die?"
+    expect:
+      - {source: "week_04/slides/EGB342_Lecture_4.pdf", page: 13}
+      - {source: "week_04/slides/EGB342_Lecture_4.pdf", page: 14}
+  - q: "An amplifier has 20 dB gain and the input is -10 dBm. What's the output power?"
+    expect:
+      - {source: "week_08/slides/EGB342_Power_concepts-1.pdf", page: 7}
+      - {source: "week_09/slides/EGB342_Amplifiers.pdf", page: 5}
+  - q: "What is 100 mW in dBm?"
+    expect:
+      - {source: "week_08/slides/EGB342_Power_concepts-1.pdf", page: 5}
+      - {source: "week_08/slides/EGB342_Power_concepts-1.pdf", page: 4}
+  - q: "How much noise power does a resistor deliver into a matched load over 1 MHz at 290 K?"
+    expect:
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 5}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 4}
+  - q: "How many bits does each symbol carry in 16-QAM?"
+    expect:
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 8}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 25}
+  - q: "What's the bit error rate of Gray-coded 4-ASK at an Eb/N0 of 12 dB?"
+    expect:
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 35}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 34}
+
+  # --- Cross-deck: the answer combines two topics ---
+  - q: "Why should the low-noise amplifier go before the lossy coax rather than after it?"
+    expect:
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 19}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 13}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 21}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 22}
+  - q: "Why does a mixer's conversion loss hurt the receiver's overall noise figure?"
+    expect:
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 13}
+      - {source: "week_11/slides/EGB342_Noise_Figure_and_Noise_Temperature-2.pdf", page: 14}
+      - {source: "week_08/slides/EGB342_Mixers.pdf", page: 10}
+  - q: "Why do oscillator harmonics and spurs matter in a superhet receiver?"
+    expect:
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 19}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 20}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 21}
+      - {source: "week_10/slides/EGB342_Receivers-4.pdf", page: 22}
+      - {source: "week_08/slides/EGB342_Oscillators-2.pdf", page: 7}
+      - {source: "week_08/slides/EGB342_Oscillators-2.pdf", page: 8}
+
+  # --- Image-only slide: the content is a picture, only the title is text ---
+  - q: "How should bits be mapped to constellation points so a symbol error only flips one bit?"
+    expect:
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 30}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 35}
+      - {source: "week_06/slides/EGB342_Lecture 6.pdf", page: 40}
+
+  # --- Not covered, but close to something that is ---
+  # a specific part; mixer IP3 is covered in general
+  - q: "What's the IP3 of a Mini-Circuits ZX05 mixer?"
+    expect: none
+  # oscillators are covered, this circuit isn't
+  - q: "How do I design a Colpitts oscillator?"
+    expect: none
+  # near the power and S-parameter decks
+  - q: "What is a Wilkinson power divider used for?"
+    expect: none
+  # amplifier efficiency is covered, this technique isn't
+  - q: "How does envelope tracking improve power amplifier efficiency?"
+    expect: none
+  # near amplifier efficiency
+  - q: "What's the efficiency difference between Class A and Class C amplifiers?"
+    expect: none
+  # QAM BER in AWGN is covered, fading isn't
+  - q: "What's the bit error rate of 64-QAM in Rayleigh fading?"
+    expect: none
+  # S11 of an antenna is covered, Smith charts aren't
+  - q: "How do I use a Smith chart to match an antenna using its S11?"
+    expect: none
+  # BORDERLINE: channel capacity is mentioned in passing (Lecture 4 p.30), no formula; 'low confidence' is acceptable
+  - q: "What's the Shannon-Hartley capacity of a 3 kHz channel at 30 dB SNR?"
+    expect: none

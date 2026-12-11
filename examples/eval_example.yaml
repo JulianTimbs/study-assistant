@@ -1,0 +1,15 @@
+# Retrieval eval set. Copy to eval/<UNIT>.yaml before editing; updates never touch eval/. Write questions the way you'd actually ask them,
+# then note where the answer is. `source` matches the end of the path under
+# raw_store/<UNIT>/, `page` is the PDF page or slide number (optional).
+# Aim for 20-30 answerable and 5-10 the notes DON'T cover (expect: none).
+unit: EGB242
+questions:
+  - q: What does a zero-order hold do to a sampled signal?
+    expect: {source: week_03/slides/Lecture 3.pdf, page: 14}
+
+  - q: How do I use the Routh-Hurwitz table to check stability?
+    expect: {source: week_09/slides/Lecture 9.pdf}
+
+  # Not in the course material: the assistant should say so.
+  - q: How does a Kalman filter estimate state?
+    expect: none

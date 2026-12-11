@@ -1,0 +1,39 @@
+MISS Why does FM need so much more bandwidth than AM?                       fused #12, cut by rerank/budget
+      got: week_03/lecture_transcripts/Week 3 Lecture 1-audio.mp3 @ 25:59
+MISS What goes wrong if my receiver's local carrier is a bit out of phase w fused #16, cut by rerank/budget
+      got: week_10/lecture_transcripts/EGB342W10L1-audio.mp3 @ 1:20:52
+MISS How is a correlator receiver related to a matched filter?              fused #11, cut by rerank/budget
+      got: week_03/slides/EGB342_Lecture 3.pdf p.52
+MISS Superhet IF filter: why does it have to be so selective?               fused #7, cut by rerank/budget
+      got: week_10/lecture_transcripts/EGB342W10L2-audio.mp3 @ 0:02
+MISS How many bits of information does an event with probability 1/8 carry? fused #7, cut by rerank/budget
+      got: week_04/lecture_transcripts/Week 4 Lecture `1-audio.mp3 @ 1:11:54
+MISS How many bits does each symbol carry in 16-QAM?                        not retrieved
+      got: week_06/lecture_transcripts/Week 6 Lecture 1-audio.mp3 @ 34:58
+MISS Why should the low-noise amplifier go before the lossy coax rather tha fused #6, cut by rerank/budget
+      got: week_11/lecture_transcripts/EGB342W11L2-audio.mp3 @ 50:58
+MISS How should bits be mapped to constellation points so a symbol error on not retrieved
+      got: week_06/lecture_transcripts/Week 6 Lecture 3-audio.mp3 @ 29:52
+
+EGB342: 32 answerable questions   (rerank mode: gate)
+  candidate recall (anywhere in fused list): 94%
+  hit@5: 75%   MRR 0.55
+  time per question: mean 0.1s, max 0.3s
+
+8 unanswerable questions (top reranker score)
+  -4.70  What's the IP3 of a Mini-Circuits ZX05 mixer?
+  -3.46  How do I design a Colpitts oscillator?
+  -6.88  What is a Wilkinson power divider used for?
+  -3.70  How does envelope tracking improve power amplifier efficiency?
+  -6.01  What's the efficiency difference between Class A and Class C amplifier
+  -0.69  What's the bit error rate of 64-QAM in Rayleigh fading?
+  -2.24  How do I use a Smith chart to match an antenna using its S11?
+  -2.96  What's the Shannon-Hartley capacity of a 3 kHz channel at 30 dB SNR?
+
+  answerable top scores:   min -3.62  median +1.10
+  unanswerable top scores: max -0.69  median -3.58
+  groups overlap: 6 answerable question(s) score at or below the worst unanswerable one
+
+  coverage check (refuse < -99.00, low confidence < -1.50):
+    answerable:   0 wrongly refused, 5 flagged low confidence
+    unanswerable: 0 of 8 refused, 7 flagged low confidence

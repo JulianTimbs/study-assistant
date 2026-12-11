@@ -1,0 +1,35 @@
+MISS How is a correlator receiver related to a matched filter?              fused #3, cut by rerank/budget
+      got: EGB342 · week_03/slides/EGB342_Lecture 3.pdf p.52
+MISS Superhet IF filter: why does it have to be so selective?               fused #3, cut by rerank/budget
+      got: EGB342 · week_10/slides/EGB342_Receivers-4.pdf p.10
+MISS How many bits of information does an event with probability 1/8 carry? fused #3, cut by rerank/budget
+      got: EGB342 · week_04/slides/EGB342_Lecture_4.pdf p.5
+MISS How many bits does each symbol carry in 16-QAM?                        fused #10, cut by rerank/budget
+      got: EGB342 · week_06/slides/EGB342_Lecture 6.pdf p.50
+MISS How should bits be mapped to constellation points so a symbol error on fused #17, cut by rerank/budget
+      got: EGB342 · week_06/slides/EGB342_Lecture 6.pdf p.56
+
+EGB342: 32 answerable questions   (general mode, rerank: gate)
+  sources given to the model per question: course 2.0, lectures 1.0, textbooks 2.0
+  (a hit = the expected course location is among them; other sources aren't scored)
+  candidate recall (anywhere in fused list): 100%
+  hit: 84%   MRR 0.81
+  time per question: mean 7.4s, max 10.9s
+
+8 unanswerable questions (top reranker score)
+  -5.89  What's the IP3 of a Mini-Circuits ZX05 mixer?
+  -3.41  How do I design a Colpitts oscillator?
+  -6.59  What is a Wilkinson power divider used for?
+  -3.74  How does envelope tracking improve power amplifier efficiency?
+  -6.26  What's the efficiency difference between Class A and Class C amplifier
+  -1.94  What's the bit error rate of 64-QAM in Rayleigh fading?
+  -2.29  How do I use a Smith chart to match an antenna using its S11?
+  -4.95  What's the Shannon-Hartley capacity of a 3 kHz channel at 30 dB SNR?
+
+  answerable top scores:   min -3.60  median +0.97
+  unanswerable top scores: max -1.94  median -4.35
+  groups overlap: 3 answerable question(s) score at or below the worst unanswerable one
+
+  coverage check (refuse < -99.00, low confidence < -1.50):
+    answerable:   0 wrongly refused, 6 flagged low confidence
+    unanswerable: 0 of 8 refused, 8 flagged low confidence

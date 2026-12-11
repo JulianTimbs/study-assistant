@@ -1,0 +1,281 @@
+# EGB342 retrieval eval set: written from the lecture PDFs, every page checked.
+# `source` matches anywhere in the file path, ignoring case, spaces, _ and -
+# (so EGB342_Lecture_3 matches "EGB342_Lecture 3.pdf"). `page` is the PDF page.
+# A list under `expect` means any of those locations counts as a hit.
+unit: EGB342
+questions:
+
+  # --- EGB342_Lecture1 ---
+  - q: "What's the maximum modulation efficiency of DSB full carrier AM, and when does it happen?"
+    expect:
+      - {source: EGB342_Lecture1, page: 30}
+      - {source: EGB342_Lecture1, page: 42}
+  - q: "What happens to an AM signal if it's over-modulated, i.e. the modulation index is greater than 1?"
+    expect:
+      - {source: EGB342_Lecture1, page: 28}
+  - q: "How do you generate single sideband using the phase shift method?"
+    expect:
+      - {source: EGB342_Lecture1, page: 35}
+      - {source: EGB342_Lecture1, page: 46}
+
+  # --- EGB342_Lecture2 ---
+  - q: "How do I estimate the bandwidth of an FM signal using Carson's rule?"
+    expect:
+      - {source: EGB342_Lecture2, page: 19}
+      - {source: EGB342_Lecture2, page: 20}
+      - {source: EGB342_Lecture2, page: 45}
+  - q: "When is angle modulation considered narrowband, and what does the signal look like?"
+    expect:
+      - {source: EGB342_Lecture2, page: 22}
+      - {source: EGB342_Lecture2, page: 45}
+  - q: "How do FM demodulators recover the message signal?"
+    expect:
+      - {source: EGB342_Lecture2, page: 39}
+      - {source: EGB342_Lecture2, page: 40}
+
+  # --- EGB342_Lecture_3 ---
+  - q: "What condition does a pulse have to satisfy to get zero inter-symbol interference?"
+    expect:
+      - {source: EGB342_Lecture_3, page: 23}
+      - {source: EGB342_Lecture_3, page: 63}
+  - q: "What is the absolute bandwidth of a raised cosine pulse with roll-off factor r?"
+    expect:
+      - {source: EGB342_Lecture_3, page: 27}
+      - {source: EGB342_Lecture_3, page: 28}
+  - q: "What's the power spectral density of additive white Gaussian noise?"
+    expect:
+      - {source: EGB342_Lecture_3, page: 38}
+      - {source: EGB342_Lecture_3, page: 39}
+  - q: "What transfer function maximises the output SNR of a matched filter?"
+    expect:
+      - {source: EGB342_Lecture_3, page: 56}
+
+  # --- EGB342_Lecture_4 ---
+  - q: "How is the entropy of a discrete source defined?"
+    expect:
+      - {source: EGB342_Lecture_4, page: 13}
+      - {source: EGB342_Lecture_4, page: 14}
+  - q: "At what probability is the entropy of a binary source at its maximum?"
+    expect:
+      - {source: EGB342_Lecture_4, page: 15}
+  - q: "What does mutual information measure and how is it calculated?"
+    expect:
+      - {source: EGB342_Lecture_4, page: 22}
+
+  # --- EGB342_Lecture_5 ---
+  - q: "What is the prefix condition for a code and why does it matter?"
+    expect:
+      - {source: EGB342_Lecture_5, page: 14}
+      - {source: EGB342_Lecture_5, page: 10}
+      - {source: EGB342_Lecture_5, page: 25}
+  - q: "What does the Kraft inequality say about codeword lengths?"
+    expect:
+      - {source: EGB342_Lecture_5, page: 15}
+  - q: "How do you calculate the coding efficiency of a source code?"
+    expect:
+      - {source: EGB342_Lecture_5, page: 18}
+      - {source: EGB342_Lecture_5, page: 33}
+
+  # --- EGB342_Lecture_6 ---
+  - q: "What is the general expression for a digital modulation waveform?"
+    expect:
+      - {source: EGB342_Lecture_6, page: 5}
+  - q: "What's the bandwidth of a band-pass modulated signal with raised cosine pulse shaping?"
+    expect:
+      - {source: EGB342_Lecture_6, page: 9}
+  - q: "How does binary FSK represent ones and zeros?"
+    expect:
+      - {source: EGB342_Lecture_6, page: 22}
+      - {source: EGB342_Lecture_6, page: 23}
+  - q: "Why would you use offset QPSK instead of normal QPSK?"
+    expect:
+      - {source: EGB342_Lecture_6, page: 61}
+
+  # --- lecture_7 ---
+  - q: "What is error vector magnitude?"
+    expect:
+      - {source: lecture_7, page: 10}
+  - q: "How does the squaring loop recover the carrier phase for BPSK?"
+    expect:
+      - {source: lecture_7, page: 20}
+      - {source: lecture_7, page: 21}
+      - {source: lecture_7, page: 19}
+  - q: "What are the parts of a phase locked loop and how does it track the phase?"
+    expect:
+      - {source: lecture_7, page: 34}
+      - {source: lecture_7, page: 35}
+      - {source: lecture_7, page: 36}
+      - {source: lecture_7, page: 37}
+  - q: "How does CDMA let multiple users share the same frequency at the same time?"
+    expect:
+      - {source: lecture_7, page: 53}
+      - {source: lecture_7, page: 54}
+
+  # --- EGB342_Mixers ---
+  - q: "Why is mixer gain actually a loss, and what's typical for a diode mixer?"
+    expect:
+      - {source: EGB342_Mixers, page: 10}
+      - {source: Mixer_Specification_sheet, page: 2}
+  - q: "What happens if you keep increasing the LO drive power into a mixer?"
+    expect:
+      - {source: EGB342_Mixers, page: 9}
+  - q: "Why do the RF and LO signals leak through to the IF port of a mixer?"
+    expect:
+      - {source: EGB342_Mixers, page: 13}
+      - {source: EGB342_Mixers, page: 14}
+
+  # --- EGB342_Oscillators ---
+  - q: "What is frequency pushing in an oscillator?"
+    expect:
+      - {source: EGB342_Oscillators, page: 15}
+      - {source: Oscillator_spec_sheet, page: 2}
+  - q: "What causes frequency pulling in an oscillator and how is it specified?"
+    expect:
+      - {source: EGB342_Oscillators, page: 14}
+      - {source: Oscillator_spec_sheet, page: 3}
+
+  # --- Oscillator_spec_sheet ---
+  - q: "How is oscillator phase noise specified?"
+    expect:
+      - {source: Oscillator_spec_sheet, page: 2}
+      - {source: EGB342_Oscillators, page: 11}
+      - {source: EGB342_Oscillators, page: 12}
+      - {source: EGB342_Oscillators, page: 13}
+
+  # --- EGB342_Oscillators ---
+  - q: "What are spurs and what does dBc mean?"
+    expect:
+      - {source: EGB342_Oscillators, page: 7}
+      - {source: EGB342_Oscillators, page: 8}
+      - {source: Oscillator_spec_sheet, page: 3}
+
+  # --- EGB342_Power_concepts ---
+  - q: "How do you convert a power in watts to dBm?"
+    expect:
+      - {source: EGB342_Power_concepts, page: 3}
+      - {source: EGB342_Power_concepts, page: 4}
+  - q: "If I combine a 6 dBm and a 10 dBm signal, what's the total power?"
+    expect:
+      - {source: EGB342_Power_concepts, page: 8}
+
+  # --- EGB342_S_parameters ---
+  - q: "Why are S-parameters used at high frequencies instead of voltages and currents?"
+    expect:
+      - {source: EGB342_S_parameters, page: 2}
+  - q: "How are the incident and reflected wave intensities defined for S-parameters?"
+    expect:
+      - {source: EGB342_S_parameters, page: 3}
+
+  # --- EGB342_Amplifiers ---
+  - q: "What is the third order intercept point of an amplifier?"
+    expect:
+      - {source: EGB342_Amplifiers, page: 9}
+      - {source: EGB342_Amplifiers, page: 10}
+      - {source: EGB342_Amplifiers, page: 11}
+      - {source: Amplifier_spec_sheet, page: 2}
+  - q: "Which third order intermodulation products fall close to the wanted signals?"
+    expect:
+      - {source: EGB342_Amplifiers, page: 13}
+  - q: "How is amplifier efficiency defined?"
+    expect:
+      - {source: EGB342_Amplifiers, page: 5}
+
+  # --- EGB342_Filters ---
+  - q: "What's the difference between a Butterworth and a Chebyshev filter response?"
+    expect:
+      - {source: EGB342_Filters, page: 19}
+      - {source: EGB342_Filters, page: 20}
+      - {source: EGB342_Filters, page: 21}
+  - q: "What is group delay, and why does non-linear phase cause dispersion?"
+    expect:
+      - {source: EGB342_Filters, page: 11}
+      - {source: EGB342_Filters, page: 12}
+      - {source: EGB342_Filters, page: 13}
+      - {source: EGB342_Filters, page: 14}
+  - q: "How do I calculate the normalised frequency parameter for the filter attenuation charts?"
+    expect:
+      - {source: EGB342_Filters, page: 26}
+
+  # --- Filters_Spec_sheet ---
+  - q: "What does insertion loss mean on a filter spec sheet?"
+    expect:
+      - {source: Filters_Spec_sheet, page: 2}
+
+  # --- EGB342_Noise_Figure ---
+  - q: "What's the formula for the thermal noise voltage of a resistor?"
+    expect:
+      - {source: EGB342_Noise_Figure, page: 4}
+      - {source: EGB342_Noise_Figure, page: 5}
+  - q: "How do you find the overall noise figure of cascaded stages?"
+    expect:
+      - {source: EGB342_Noise_Figure, page: 11}
+      - {source: EGB342_Noise_Figure, page: 12}
+      - {source: EGB342_Noise_Figure, page: 13}
+  - q: "How are noise temperature and noise figure related?"
+    expect:
+      - {source: EGB342_Noise_Figure, page: 9}
+  - q: "What is the antenna G/T ratio?"
+    expect:
+      - {source: EGB342_Noise_Figure, page: 20}
+      - {source: EGB342_Noise_Figure, page: 21}
+
+  # --- EGB342_Receivers ---
+  - q: "What are the advantages of a direct conversion receiver?"
+    expect:
+      - {source: EGB342_Receivers, page: 5}
+      - {source: EGB342_Receivers, page: 6}
+  - q: "Where is the image frequency for high-side versus low-side tuning?"
+    expect:
+      - {source: EGB342_Receivers, page: 26}
+      - {source: EGB342_Receivers, page: 28}
+  - q: "Why is the image frequency a problem and how is it rejected?"
+    expect:
+      - {source: EGB342_Receivers, page: 27}
+      - {source: EGB342_Receivers, page: 25}
+      - {source: EGB342_Receivers, page: 28}
+      - {source: EGB342_Receivers, page: 29}
+  - q: "How does a superheterodyne receiver work?"
+    expect:
+      - {source: EGB342_Receivers, page: 10}
+
+  # --- EGB342_Advanced_RF_Receiver_Design ---
+  - q: "Why would a receiver use a bank of selectable preselector filters?"
+    expect:
+      - {source: EGB342_Advanced_RF_Receiver_Design, page: 3}
+      - {source: EGB342_Advanced_RF_Receiver_Design, page: 4}
+  - q: "What is a dual conversion receiver and why use two IF stages?"
+    expect:
+      - {source: EGB342_Advanced_RF_Receiver_Design, page: 6}
+      - {source: EGB342_Advanced_RF_Receiver_Design, page: 7}
+      - {source: EGB342_Receivers, page: 11}
+
+  # --- Amplifier_spec_sheet ---
+  - q: "What does the 1 dB compression point on an amplifier spec sheet tell you?"
+    expect:
+      - {source: Amplifier_spec_sheet, page: 2}
+
+  # --- Mixer_Specification_sheet ---
+  - q: "How much higher than the 1 dB compression point is a mixer's third order intercept typically?"
+    expect:
+      - {source: Mixer_Specification_sheet, page: 2}
+      - {source: EGB342_Mixers, page: 12}
+
+  # --- not covered anywhere in the 20 decks (checked by text search) ---
+  - q: "How does a Kalman filter estimate the state of a system?"
+    expect: none
+  - q: "How does OFDM split a channel into orthogonal subcarriers?"
+    expect: none
+  - q: "How does the Viterbi algorithm decode a convolutional code?"
+    expect: none
+  - q: "How do I use a Smith chart to design an impedance matching network?"
+    expect: none
+  - q: "How does MIMO increase channel capacity?"
+    expect: none
+  - q: "How does beamforming with an antenna array steer the main lobe?"
+    expect: none
+  - q: "How does Rayleigh fading from multipath affect bit error rate?"
+    expect: none
+  - q: "How does frequency hopping spread spectrum avoid interference?"
+    expect: none
+  - q: "How do you use stability circles to check if an amplifier will oscillate?"
+    expect: none

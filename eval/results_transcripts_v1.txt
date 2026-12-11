@@ -1,0 +1,37 @@
+MISS How do you generate single sideband using the phase shift method?      fused #14, cut by rerank/budget
+      got: week_01/lecture_transcripts/Week 1 Lecture 2-audio.mp3 @ 26:50
+MISS What does mutual information measure and how is it calculated?         fused #9, cut by rerank/budget
+      got: week_04/lecture_transcripts/Week 4 Lecture `1-audio.mp3 @ 1:43:56
+MISS How do you calculate the coding efficiency of a source code?           fused #7, cut by rerank/budget
+      got: week_05/lecture_transcripts/Week 5 Lecture 1-audio.mp3 @ 32:58
+MISS What are the parts of a phase locked loop and how does it track the ph fused #7, cut by rerank/budget
+      got: week_07/slides/EB342_lecture_7-1.pdf p.41-42
+MISS How do you convert a power in watts to dBm?                            fused #7, cut by rerank/budget
+      got: week_13/lecture_transcripts/EGB342W13L2-audio.mp3 @ 18:57
+MISS What is the third order intercept point of an amplifier?               fused #6, cut by rerank/budget
+      got: week_09/lecture_transcripts/EGB342W9L2-audio.mp3 @ 14:00
+MISS How are noise temperature and noise figure related?                    fused #11, cut by rerank/budget
+      got: week_11/lecture_transcripts/EGB342W11L2-audio.mp3 @ 35:56
+MISS Why is the image frequency a problem and how is it rejected?           fused #16, cut by rerank/budget
+      got: week_10/lecture_transcripts/EGB342W10L2-audio.mp3 @ 54:51
+
+EGB342: 54 answerable questions   (rerank mode: gate)
+  candidate recall (anywhere in fused list): 100%
+  hit@5: 85%   MRR 0.65
+  time per question: mean 7.7s, max 14.3s
+
+6 unanswerable questions (top reranker score)
+  -5.45  How does a Kalman filter estimate the state of a system?
+  -6.59  How does OFDM split a channel into orthogonal subcarriers?
+  -4.97  How does the Viterbi algorithm decode a convolutional code?
+  -6.72  How do I use a Smith chart to design an impedance matching network?
+  -0.49  How does frequency hopping spread spectrum avoid interference?
+  -1.47  How do you use stability circles to check if an amplifier will oscilla
+
+  answerable top scores:   min -1.20  median +3.68
+  unanswerable top scores: max -0.49  median -5.21
+  groups overlap: 2 answerable question(s) score at or below the worst unanswerable one
+
+  coverage check (refuse < -99.00, low confidence < -1.50):
+    answerable:   0 wrongly refused, 0 flagged low confidence
+    unanswerable: 0 of 6 refused, 4 flagged low confidence

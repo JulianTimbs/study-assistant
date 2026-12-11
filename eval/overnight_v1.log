@@ -1,0 +1,47 @@
+22 recording(s); model mlx-community/whisper-large-v3-turbo
+vocab prompt: Dhammika Jayalath, Jacob Coetzee, superheterodyne, superhet, homodyne, local oscillator, preselector, image frequency, conversion loss, IP3, intermodulation, noise figure, Friis, kTB, dBm, dBc, S-parameters, S11, S21, VSWR, Chebyshev, Butterworth, phase noise, DSB-SC, Hilbert transform, Carson's rule, ISI, raised cosine, AWGN, Eb/N0, entropy, Kraft inequality, Huffman, Shannon-Fano, BPSK, QPSK, OQPSK, M-QAM, OOK, BFSK, Gray coding, PLL, VCO, EVM, CDMA
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 982.56it/s]
+  transcribed  week_02/lecture_transcripts/Week 2 Lecture 1-audio.mp3: 108 min of audio in 6.9 min, 16x realtime
+  transcribed  week_02/lecture_transcripts/Week 2 Lecture 2-audio.mp3: 60 min of audio in 3.8 min, 15x realtime
+  transcribed  week_03/lecture_transcripts/Week 3 Lecture 1-audio.mp3: 110 min of audio in 6.9 min, 16x realtime
+  transcribed  week_03/lecture_transcripts/Week 3 Lecture 2-audio.mp3: 52 min of audio in 3.4 min, 15x realtime
+  transcribed  week_04/lecture_transcripts/Week 4 Lecture 2-audio.mp3: 48 min of audio in 3.0 min, 16x realtime
+  transcribed  week_04/lecture_transcripts/Week 4 Lecture `1-audio.mp3: 107 min of audio in 6.7 min, 16x realtime
+  transcribed  week_05/lecture_transcripts/Week 5 Lecture 1-audio.mp3: 98 min of audio in 6.4 min, 15x realtime
+  transcribed  week_06/lecture_transcripts/Week 6 Lecture 1-audio.mp3: 50 min of audio in 3.0 min, 17x realtime
+  transcribed  week_06/lecture_transcripts/Week 6 Lecture 3-audio.mp3: 52 min of audio in 3.2 min, 16x realtime
+  transcribed  week_07/lecture_transcripts/Week 7 Lecture 1-audio.mp3: 99 min of audio in 6.1 min, 16x realtime
+  transcribed  week_07/lecture_transcripts/Week 7 Lecture 2-audio.mp3: 48 min of audio in 3.2 min, 15x realtime
+  transcribed  week_09/lecture_transcripts/EGB342W9L1-audio.mp3: 107 min of audio in 6.4 min, 17x realtime
+  transcribed  week_09/lecture_transcripts/EGB342W9L2-audio.mp3: 57 min of audio in 3.3 min, 18x realtime
+  transcribed  week_10/lecture_transcripts/EGB342W10L1-audio.mp3: 101 min of audio in 5.9 min, 17x realtime
+  transcribed  week_10/lecture_transcripts/EGB342W10L2-audio.mp3: 56 min of audio in 3.3 min, 17x realtime
+  transcribed  week_11/lecture_transcripts/EGB342W11L2-audio.mp3: 53 min of audio in 3.1 min, 17x realtime
+  transcribed  week_12/lecture_transcripts/EGB342W12L1-audio.mp3: 110 min of audio in 6.4 min, 17x realtime
+  transcribed  week_12/lecture_transcripts/EGB342W12L2-audio.mp3: 57 min of audio in 3.3 min, 17x realtime
+  transcribed  week_13/lecture_transcripts/EGB342W13L1-audio.mp3: 60 min of audio in 3.5 min, 17x realtime
+  transcribed  week_13/lecture_transcripts/EGB342W13L2-audio.mp3: 58 min of audio in 3.5 min, 17x realtime
+EGB342: 20 transcribed, 2 already done. Next: study ingest EGB342
+  indexed  week_01/lecture_transcripts/Week 1 Lecture 1-audio.mp3.transcript.json: 104 chunks (parse 0s, embed 6s)
+  indexed  week_01/lecture_transcripts/Week 1 Lecture 2-audio.mp3.transcript.json: 52 chunks (parse 0s, embed 3s)
+  indexed  week_02/lecture_transcripts/Week 2 Lecture 1-audio.mp3.transcript.json: 102 chunks (parse 0s, embed 5s)
+  indexed  week_02/lecture_transcripts/Week 2 Lecture 2-audio.mp3.transcript.json: 53 chunks (parse 0s, embed 3s)
+  indexed  week_03/lecture_transcripts/Week 3 Lecture 1-audio.mp3.transcript.json: 106 chunks (parse 0s, embed 6s)
+  indexed  week_03/lecture_transcripts/Week 3 Lecture 2-audio.mp3.transcript.json: 52 chunks (parse 0s, embed 3s)
+  indexed  week_04/lecture_transcripts/Week 4 Lecture 2-audio.mp3.transcript.json: 47 chunks (parse 0s, embed 2s)
+  indexed  week_04/lecture_transcripts/Week 4 Lecture `1-audio.mp3.transcript.json: 105 chunks (parse 0s, embed 6s)
+  indexed  week_05/lecture_transcripts/Week 5 Lecture 1-audio.mp3.transcript.json: 97 chunks (parse 0s, embed 5s)
+  indexed  week_06/lecture_transcripts/Week 6 Lecture 1-audio.mp3.transcript.json: 51 chunks (parse 0s, embed 3s)
+  indexed  week_06/lecture_transcripts/Week 6 Lecture 3-audio.mp3.transcript.json: 52 chunks (parse 0s, embed 3s)
+  indexed  week_07/lecture_transcripts/Week 7 Lecture 1-audio.mp3.transcript.json: 93 chunks (parse 0s, embed 5s)
+  indexed  week_07/lecture_transcripts/Week 7 Lecture 2-audio.mp3.transcript.json: 49 chunks (parse 0s, embed 3s)
+  indexed  week_09/lecture_transcripts/EGB342W9L1-audio.mp3.transcript.json: 107 chunks (parse 0s, embed 6s)
+  indexed  week_09/lecture_transcripts/EGB342W9L2-audio.mp3.transcript.json: 58 chunks (parse 0s, embed 3s)
+  indexed  week_10/lecture_transcripts/EGB342W10L1-audio.mp3.transcript.json: 102 chunks (parse 0s, embed 6s)
+  indexed  week_10/lecture_transcripts/EGB342W10L2-audio.mp3.transcript.json: 57 chunks (parse 0s, embed 3s)
+  indexed  week_11/lecture_transcripts/EGB342W11L2-audio.mp3.transcript.json: 54 chunks (parse 0s, embed 3s)
+  indexed  week_12/lecture_transcripts/EGB342W12L1-audio.mp3.transcript.json: 110 chunks (parse 0s, embed 6s)
+  indexed  week_12/lecture_transcripts/EGB342W12L2-audio.mp3.transcript.json: 58 chunks (parse 0s, embed 3s)
+  indexed  week_13/lecture_transcripts/EGB342W13L1-audio.mp3.transcript.json: 61 chunks (parse 0s, embed 3s)
+  indexed  week_13/lecture_transcripts/EGB342W13L2-audio.mp3.transcript.json: 58 chunks (parse 0s, embed 3s)
+EGB342: 22 indexed, 24 unchanged, 0 failed, 2271 chunks total

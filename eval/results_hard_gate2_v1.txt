@@ -1,0 +1,57 @@
+ok   Why does FM need so much more bandwidth than AM?                       rank 1
+ok   Is BPSK actually better than on-off keying for the same Eb/N0?         rank 1
+ok   Why would you choose a bigger roll-off factor for pulse shaping, and w rank 1
+ok   What goes wrong if my receiver's local carrier is a bit out of phase w rank 1
+ok   How is a correlator receiver related to a matched filter?              rank 3
+ok   Is Huffman coding always better than Shannon-Fano?                     rank 1
+ok   Two Huffman codes have the same average length; why might I still pref rank 1
+ok   Why can't I just keep increasing the filter order to get a sharper cut rank 1
+ok   What's the catch with a zero-IF receiver?                              rank 1
+ok   Why would a receiver convert up to a higher IF instead of down?        rank 2
+ok   How do TDMA and CDMA differ in how users share the channel?            rank 1
+ok   Why is plain QPSK a problem with a non-linear power amplifier?         rank 1
+ok   Why does a coherent receiver need the carrier phase when a non-coheren rank 1
+ok   What sets the weakest signal a receiver can pick up?                   rank 1
+ok   IP3 vs P1dB on an amp datasheet, what's the difference?                rank 1
+ok   NF of a cascade: does the 2nd stage matter much if stage 1 has lots of rank 1
+ok   Superhet IF filter: why does it have to be so selective?               rank 3
+ok   DSB-SC vs DSB-FC: efficiency and how you demod each                    rank 1
+ok   High-side vs low-side LO: pros and cons?                               rank 1
+ok   PLL steady-state error after a phase step?                             rank 1
+ok   A superhet with a 10.7 MHz IF is tuned to 100 MHz with high-side LO. W rank 2
+ok   How many bits of information does an event with probability 1/8 carry? rank 3
+ok   What's the entropy of a fair six-sided die?                            rank 1
+ok   An amplifier has 20 dB gain and the input is -10 dBm. What's the outpu rank 1
+ok   What is 100 mW in dBm?                                                 rank 1
+ok   How much noise power does a resistor deliver into a matched load over  rank 1
+MISS How many bits does each symbol carry in 16-QAM?                        fused #10, cut by rerank/budget
+      got: week_06/slides/EGB342_Lecture 6.pdf p.50
+ok   What's the bit error rate of Gray-coded 4-ASK at an Eb/N0 of 12 dB?    rank 1
+ok   Why should the low-noise amplifier go before the lossy coax rather tha rank 1
+ok   Why does a mixer's conversion loss hurt the receiver's overall noise f rank 1
+ok   Why do oscillator harmonics and spurs matter in a superhet receiver?   rank 1
+MISS How should bits be mapped to constellation points so a symbol error on fused #17, cut by rerank/budget
+      got: week_06/slides/EGB342_Lecture 6.pdf p.56
+
+EGB342: 32 answerable questions   (rerank mode: gate)
+  candidate recall (anywhere in fused list): 100%
+  hit@5: 94%   MRR 0.84
+  time per question: mean 7.1s, max 15.7s
+
+8 unanswerable questions (top reranker score)
+  -5.44  What's the IP3 of a Mini-Circuits ZX05 mixer?
+  -3.73  How do I design a Colpitts oscillator?
+  -6.59  What is a Wilkinson power divider used for?
+  -4.32  How does envelope tracking improve power amplifier efficiency?
+  -6.26  What's the efficiency difference between Class A and Class C amplifier
+  -1.77  What's the bit error rate of 64-QAM in Rayleigh fading?
+  -3.17  How do I use a Smith chart to match an antenna using its S11?
+  -2.95  What's the Shannon-Hartley capacity of a 3 kHz channel at 30 dB SNR?
+
+  answerable top scores:   min -5.54  median +0.29
+  unanswerable top scores: max -1.77  median -4.02
+  groups overlap: 4 answerable question(s) score at or below the worst unanswerable one
+
+  coverage check (refuse < -99.00, low confidence < -1.50):
+    answerable:   0 wrongly refused, 7 flagged low confidence
+    unanswerable: 0 of 8 refused, 8 flagged low confidence

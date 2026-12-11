@@ -1,0 +1,12 @@
+MISS What's the maximum modulation efficiency of DSB full carrier AM, and w fused #1, cut by rerank/budget
+      got: week_01/slides/EGB342_Lecture1.pdf p.43
+MISS How do you generate single sideband using the phase shift method?      fused #3, cut by rerank/budget
+      got: week_07/slides/EB342_lecture_7-1.pdf p.30
+MISS What does mutual information measure and how is it calculated?         fused #5, cut by rerank/budget
+      got: week_05/slides/EGB342_Lecture_5.pdf p.2
+MISS What is the general expression for a digital modulation waveform?      fused #1, cut by rerank/budget
+      got: week_03/slides/EGB342_Lecture 3.pdf p.63
+MISS How does binary FSK represent ones and zeros?                          fused #1, cut by rerank/budget
+      got: week_03/slides/EGB342_Lecture 3.pdf p.63
+MISS What is error vector magnitude?                                        fused #1, cut by rerank/budget
+      got: week_01/slides/EGB342_Lecture1.pdf p.13
