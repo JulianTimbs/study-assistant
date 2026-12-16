@@ -8,6 +8,7 @@ retrieval on the latest question, sends the excerpts plus recent chat history to
 the answer model through LiteLLM, streams the reply back, and appends the sources.
 """
 import json
+import re
 import time
 import uuid
 
@@ -17,7 +18,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, StreamingResponse
 
 from . import config
-from .ask import build_messages, system_for
+from .ask import SYSTEM_CHAT_FOCUSED, SYSTEM_CHAT_GENERAL, build_messages, system_for
 from .retrieve import Result, retrieve
 from .store import indexed_units
 
@@ -93,6 +94,39 @@ def _is_task(messages: list[dict]) -> bool:
     return bool(last) and _text(last.get("content")).lstrip().startswith("### Task:")
 
 
+# Words that make up small talk. A message made only of these ("hi", "thanks mate",
+# "wake up", "are you there?") skips retrieval: there's nothing to look up.
+SMALL_TALK_WORDS = set("""
+hi hey hello hiya yo gday g'day morning afternoon evening night good
+thanks thank you ta cheers appreciate it legend mate ok okay k kk cool nice great
+sweet awesome perfect lovely bye goodbye see ya later wake up are you there awake still
+alive test testing ping lol haha hahaha claude qwen bot
+""".split())
+
+
+def _is_small_talk(messages: list[dict]) -> bool:
+    users = [_text(m.get("content")) for m in messages if m.get("role") == "user"]
+    if not users:
+        return False
+    words = re.findall(r"[a-z']+", users[-1].lower())
+    if not words or len(words) > 6:
+        return not words and bool(users[-1].strip())  # emoji-only ("👍") is small talk too
+    return all(w in SMALL_TALK_WORDS for w in words)
+
+
+def _chat_messages(messages: list[dict], general: bool) -> list[dict]:
+    """Messages for small talk / off-topic: recent history, no excerpts."""
+    convo = [
+        {"role": m["role"], "content": _text(m.get("content"))}
+        for m in messages
+        if m.get("role") in ("user", "assistant")
+    ][-(config.SERVE_HISTORY + 1):]
+    client_system = "\n\n".join(_text(m.get("content")) for m in messages if m.get("role") == "system").strip()
+    system = (SYSTEM_CHAT_GENERAL if general else SYSTEM_CHAT_FOCUSED) + (
+        f"\n\nAdditional instructions from the user's settings:\n{client_system}" if client_system else "")
+    return [{"role": "system", "content": system}, *convo]
+
+
 def _header(res: Result) -> str:
     if res.mentions:  # "is X covered?": show the exact counts, which settle it
         lines = "  \n".join(f"🔎 {m.summary()}" for m in res.mentions)
@@ -133,11 +167,14 @@ def _headers() -> dict:
 
 
 # ---- chat --------------------------------------------------------------------
-def _log(model_id: str, kind: str, effort, retrieval: float | None, first: float | None, total: float) -> None:
+def _log(model_id: str, kind: str, effort, retrieval: float | None, first: float | None, total: float,
+         score: float | None = None) -> None:
     """One line per request in the study serve window, to see where time goes."""
     parts = [time.strftime("%H:%M:%S"), f"{model_id:<22}", f"{kind:<8}", f"reasoning={effort or 'default'}"]
     if retrieval is not None:
         parts.append(f"retrieval {retrieval:.1f}s")
+    if score is not None:
+        parts.append(f"score {score:+.1f}")
     if first is not None:
         parts.append(f"first token {first:.1f}s")
     parts.append(f"total {total:.1f}s")
@@ -161,7 +198,16 @@ async def chat(request: Request):
             passthrough["reasoning_effort"] = config.TASK_REASONING_EFFORT  # titles/tags don't need thinking
         upstream = {**passthrough, "model": answer_model, "messages": messages, "stream": stream}
         return await _forward(upstream, model_id, stream, header="", footer="",
-                              log=(t_start, "task", None))
+                              log=(t_start, "task", None, None))
+
+    general = unit == "all"
+    if _is_small_talk(messages):
+        # "hi", "thanks", "wake up": no retrieval, no sources, and no deep thinking
+        if config.TASK_REASONING_EFFORT:
+            passthrough["reasoning_effort"] = config.TASK_REASONING_EFFORT
+        upstream = {**passthrough, "model": answer_model, "messages": _chat_messages(messages, general), "stream": stream}
+        return await _forward(upstream, model_id, stream, header="", footer="",
+                              log=(t_start, "chat", None, None))
 
     if config.REASONING_EFFORT and "reasoning_effort" not in passthrough:
         passthrough["reasoning_effort"] = config.REASONING_EFFORT
@@ -169,17 +215,23 @@ async def chat(request: Request):
     if not query:
         raise HTTPException(400, "no user message")
     res = await run_in_threadpool(retrieve, unit, query)
+    score = res.top_score
+    if score is not None and score < config.OFFTOPIC_BELOW and not res.mentions:
+        # nothing in the material is even close: answer without excerpts or sources
+        upstream = {**passthrough, "model": answer_model, "messages": _chat_messages(messages, general), "stream": stream}
+        return await _forward(upstream, model_id, stream, header="", footer="",
+                              log=(t_start, "offtopic", res.seconds, score))
     upstream = {**passthrough, "model": answer_model, "messages": _upstream_messages(messages, res), "stream": stream}
     footer = _sources(res)
     if res.mentions and all(m.total == 0 for m in res.mentions):
         footer = ""  # "is X covered?" with zero matches: the retrieved chunks are unrelated
     return await _forward(upstream, model_id, stream, header=_header(res), footer=footer,
-                          log=(t_start, "question", res.seconds))
+                          log=(t_start, "question", res.seconds, score))
 
 
 async def _forward(upstream: dict, model_id: str, stream: bool, header: str, footer: str, log=None):
     url = f"{config.LITELLM_URL}/v1/chat/completions"
-    t_start, kind, retrieval = log or (time.time(), "?", None)
+    t_start, kind, retrieval, score = log or (time.time(), "?", None, None)
     effort = upstream.get("reasoning_effort")
     if not stream:
         async with httpx.AsyncClient(timeout=600) as client:
@@ -190,7 +242,7 @@ async def _forward(upstream: dict, model_id: str, stream: bool, header: str, foo
         data["model"] = model_id
         msg = data["choices"][0]["message"]
         msg["content"] = header + (msg.get("content") or "") + footer
-        _log(model_id, kind, effort, retrieval, None, time.time() - t_start)
+        _log(model_id, kind, effort, retrieval, None, time.time() - t_start, score)
         return JSONResponse(data)
 
     async def events():
@@ -228,7 +280,7 @@ async def _forward(upstream: dict, model_id: str, stream: bool, header: str, foo
         if footer and not footer_sent:
             yield _chunk(cid, model_id, footer)
         yield "data: [DONE]\n\n"
-        _log(model_id, kind, effort, retrieval, first_token, time.time() - t_start)
+        _log(model_id, kind, effort, retrieval, first_token, time.time() - t_start, score)
 
     return StreamingResponse(events(), media_type="text/event-stream")
 

@@ -7,7 +7,7 @@ from .store import UnitStore, unit_dir
 
 
 def ingest(unit: str, force: bool = False, ocr: bool = False, only: str | None = None,
-           formulas: bool = False) -> None:
+           formulas: bool = False, parser: str | None = None, preset: str | None = None) -> None:
     udir = unit_dir(unit)
     if not udir.is_dir():
         sys.exit(f"No folder at {udir}. Put the unit's files there first.")
@@ -36,7 +36,7 @@ def ingest(unit: str, force: bool = False, ocr: bool = False, only: str | None =
             continue
         t0 = time.time()
         try:
-            records = parse.parse_file(unit, udir, path, ocr=ocr, formulas=formulas)
+            records = parse.parse_file(unit, udir, path, ocr=ocr, formulas=formulas, parser=parser, preset=preset)
         except Exception as e:  # keep going; one broken PDF shouldn't stop the run
             print(f"  FAILED   {source}: {e}")
             failed += 1
@@ -53,7 +53,9 @@ def ingest(unit: str, force: bool = False, ocr: bool = False, only: str | None =
         store.save_chunks(list(chunks.values()))
         store.save_manifest(manifest)
         done += 1
-        print(f"  indexed  {source}: {len(records)} chunks (parse {t_parse:.0f}s, embed {time.time() - t0 - t_parse:.0f}s)")
+        how = "transcript" if path.name.endswith(".transcript.json") else parse.choose_parser(path, parser, preset)
+        print(f"  indexed  {source}: {len(records)} chunks [{how}] "
+              f"(parse {t_parse:.0f}s, embed {time.time() - t0 - t_parse:.0f}s)")
 
     if removed and not done:
         store.save_chunks(list(chunks.values()))

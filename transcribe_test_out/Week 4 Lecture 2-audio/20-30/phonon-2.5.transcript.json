@@ -1,0 +1,637 @@
+{
+ "audio": "Week 4 Lecture 2-audio.mp3",
+ "model": "phonon-2.5",
+ "duration": 600.0,
+ "segments": [
+  {
+   "start": 7.35,
+   "end": 10.95,
+   "text": "Last term is zero, so I can I don't have to write that."
+  },
+  {
+   "start": 12.87,
+   "end": 13.99,
+   "text": "So this is minus"
+  },
+  {
+   "start": 15.27,
+   "end": 16.55,
+   "text": "three times three"
+  },
+  {
+   "start": 18.23,
+   "end": 19.23,
+   "text": "log to"
+  },
+  {
+   "start": 19.67,
+   "end": 21.35,
+   "text": "one third."
+  },
+  {
+   "start": 21.67,
+   "end": 23.11,
+   "text": "So this comes to around"
+  },
+  {
+   "start": 27.19,
+   "end": 28.19,
+   "text": "1.5"
+  },
+  {
+   "start": 29.4,
+   "end": 31.4,
+   "text": "850."
+  },
+  {
+   "start": 31.64,
+   "end": 34.28,
+   "text": "Now I can find mutual information."
+  },
+  {
+   "start": 55.98,
+   "end": 59.19,
+   "text": "It was 0.9183"
+  },
+  {
+   "start": 60.62,
+   "end": 63.74,
+   "text": "plus 0.9183"
+  },
+  {
+   "start": 64.7,
+   "end": 71.58,
+   "text": "minus 1.5850, which gives you around"
+  },
+  {
+   "start": 72.47,
+   "end": 74.22,
+   "text": "2516."
+  },
+  {
+   "start": 101.91,
+   "end": 103.34,
+   "text": "Oh gosh, we can"
+  },
+  {
+   "start": 104.31,
+   "end": 105.31,
+   "text": "nice"
+  },
+  {
+   "start": 106.94,
+   "end": 107.94,
+   "text": "one."
+  },
+  {
+   "start": 115.42,
+   "end": 118.62,
+   "text": "Yeah."
+  },
+  {
+   "start": 118.62,
+   "end": 121.1,
+   "text": "So the other way to calculate Ix"
+  },
+  {
+   "start": 122.38,
+   "end": 125.18,
+   "text": "is let's say Hx minus"
+  },
+  {
+   "start": 126.3,
+   "end": 130.14,
+   "text": "conditional entropy. X"
+  },
+  {
+   "start": 133.18,
+   "end": 134.3,
+   "text": "given Y."
+  },
+  {
+   "start": 136.94,
+   "end": 139.02,
+   "text": "So how do you find this X"
+  },
+  {
+   "start": 140.7,
+   "end": 144.06,
+   "text": "given Y entropy using this table?"
+  },
+  {
+   "start": 173.66,
+   "end": 174.94,
+   "text": "I think that's"
+  },
+  {
+   "start": 183.02,
+   "end": 184.02,
+   "text": "Can you find"
+  },
+  {
+   "start": 186.94,
+   "end": 190.86,
+   "text": "Px given y?"
+  },
+  {
+   "start": 192.06,
+   "end": 193.82,
+   "text": "What is Px given y?"
+  },
+  {
+   "start": 195.42,
+   "end": 196.42,
+   "text": "We show that"
+  },
+  {
+   "start": 197.1,
+   "end": 200.38,
+   "text": "these, you know, um conditional probability expressions,"
+  },
+  {
+   "start": 200.46,
+   "end": 201.98,
+   "text": "so from this expression you can see"
+  },
+  {
+   "start": 207.02,
+   "end": 212.62,
+   "text": "Conditional probability is joint probability divided by PY."
+  },
+  {
+   "start": 212.62,
+   "end": 213.9,
+   "text": "So I can use that"
+  },
+  {
+   "start": 214.94,
+   "end": 216.14,
+   "text": "relationship."
+  },
+  {
+   "start": 252.86,
+   "end": 254.54,
+   "text": "Can you try to find that?"
+  },
+  {
+   "start": 260.86,
+   "end": 261.86,
+   "text": "You good?"
+  },
+  {
+   "start": 266.52,
+   "end": 268.93,
+   "text": "So how can you find these probabilities?"
+  },
+  {
+   "start": 269.17,
+   "end": 270.69,
+   "text": "Conditional probability"
+  },
+  {
+   "start": 271.64,
+   "end": 274.37,
+   "text": "Px given y."
+  },
+  {
+   "start": 274.69,
+   "end": 275.96,
+   "text": "P of x given y."
+  },
+  {
+   "start": 275.96,
+   "end": 277.0,
+   "text": "How do you find that?"
+  },
+  {
+   "start": 277.56,
+   "end": 278.69,
+   "text": "Pxy is known."
+  },
+  {
+   "start": 278.69,
+   "end": 280.76,
+   "text": "What is Py? We know"
+  },
+  {
+   "start": 282.85,
+   "end": 283.85,
+   "text": "P"
+  },
+  {
+   "start": 284.52,
+   "end": 285.64,
+   "text": "P of Y"
+  },
+  {
+   "start": 286.61,
+   "end": 288.52,
+   "text": "equals zero, we calculated as"
+  },
+  {
+   "start": 289.96,
+   "end": 293.49,
+   "text": "two thirds, and Py equals one is one third. So"
+  },
+  {
+   "start": 295.08,
+   "end": 296.37,
+   "text": "is two thirds."
+  },
+  {
+   "start": 297.44,
+   "end": 301.69,
+   "text": "py equals one is one third."
+  },
+  {
+   "start": 301.76,
+   "end": 302.81,
+   "text": "Now I can just"
+  },
+  {
+   "start": 303.61,
+   "end": 304.61,
+   "text": "use this"
+  },
+  {
+   "start": 305.2,
+   "end": 308.81,
+   "text": "and these probabilities to find the conditional"
+  },
+  {
+   "start": 309.76,
+   "end": 310.88,
+   "text": "probability."
+  },
+  {
+   "start": 311.2,
+   "end": 312.25,
+   "text": "So this should be"
+  },
+  {
+   "start": 313.85,
+   "end": 318.25,
+   "text": "when x equals zero, y equals zero, pxy is one third."
+  },
+  {
+   "start": 318.4,
+   "end": 319.85,
+   "text": "What about the py?"
+  },
+  {
+   "start": 320.17,
+   "end": 321.29,
+   "text": "y equals zero."
+  },
+  {
+   "start": 321.29,
+   "end": 323.44,
+   "text": "What is the probability y is being zero?"
+  },
+  {
+   "start": 323.69,
+   "end": 325.05,
+   "text": "Two thirds."
+  },
+  {
+   "start": 326.66,
+   "end": 327.66,
+   "text": "So it is"
+  },
+  {
+   "start": 328.18,
+   "end": 329.78,
+   "text": "half."
+  },
+  {
+   "start": 329.78,
+   "end": 333.38,
+   "text": "In this case, one third divided by"
+  },
+  {
+   "start": 334.18,
+   "end": 338.98,
+   "text": "y equals 1, which is 1 third as well, which is equal to 1."
+  },
+  {
+   "start": 339.7,
+   "end": 341.7,
+   "text": "1 third divided by"
+  },
+  {
+   "start": 342.9,
+   "end": 347.7,
+   "text": "y equals 0, which is 2 thirds, which should be half."
+  },
+  {
+   "start": 348.66,
+   "end": 349.78,
+   "text": "This is 0."
+  },
+  {
+   "start": 352.5,
+   "end": 354.18,
+   "text": "Now if I know"
+  },
+  {
+   "start": 355.45,
+   "end": 360.5,
+   "text": "conditional probability, right, so conditional probability is known,"
+  },
+  {
+   "start": 360.74,
+   "end": 364.33,
+   "text": "I can write the expression for hx"
+  },
+  {
+   "start": 365.86,
+   "end": 368.89,
+   "text": "given y, which is minus"
+  },
+  {
+   "start": 372.57,
+   "end": 373.57,
+   "text": "uh"
+  },
+  {
+   "start": 374.42,
+   "end": 376.65,
+   "text": "let's look at the expression."
+  },
+  {
+   "start": 376.81,
+   "end": 378.18,
+   "text": "So this expression."
+  },
+  {
+   "start": 379.4,
+   "end": 381.0,
+   "text": "across both y and x"
+  },
+  {
+   "start": 382.28,
+   "end": 386.04,
+   "text": "join probability times log 2 conditional probability"
+  },
+  {
+   "start": 387.0,
+   "end": 390.04,
+   "text": "so let's say we can get the same answer using that so"
+  },
+  {
+   "start": 390.52,
+   "end": 392.92,
+   "text": "you have to sum across all x and y"
+  },
+  {
+   "start": 394.6,
+   "end": 395.6,
+   "text": "join probability"
+  },
+  {
+   "start": 398.68,
+   "end": 399.68,
+   "text": "log 2"
+  },
+  {
+   "start": 400.84,
+   "end": 403.96,
+   "text": "conditional probability x given y"
+  },
+  {
+   "start": 404.92,
+   "end": 409.8,
+   "text": "that's what we calculated here these are the values that we need for that"
+  },
+  {
+   "start": 412.61,
+   "end": 419.32,
+   "text": "So let's write the expression. One third"
+  },
+  {
+   "start": 421.0,
+   "end": 422.0,
+   "text": "log two"
+  },
+  {
+   "start": 422.61,
+   "end": 423.61,
+   "text": "half"
+  },
+  {
+   "start": 425.96,
+   "end": 426.96,
+   "text": "plus"
+  },
+  {
+   "start": 427.08,
+   "end": 428.08,
+   "text": "one third"
+  },
+  {
+   "start": 430.2,
+   "end": 431.64,
+   "text": "log to one"
+  },
+  {
+   "start": 432.61,
+   "end": 433.61,
+   "text": "plus"
+  },
+  {
+   "start": 433.73,
+   "end": 434.73,
+   "text": "one third"
+  },
+  {
+   "start": 436.37,
+   "end": 437.81,
+   "text": "log two half"
+  },
+  {
+   "start": 439.4,
+   "end": 440.93,
+   "text": "plus zero."
+  },
+  {
+   "start": 447.92,
+   "end": 451.36,
+   "text": "So this is a zero."
+  },
+  {
+   "start": 451.44,
+   "end": 453.36,
+   "text": "This is zero, so two times"
+  },
+  {
+   "start": 455.6,
+   "end": 456.6,
+   "text": "minus"
+  },
+  {
+   "start": 457.04,
+   "end": 458.88,
+   "text": "two times one third"
+  },
+  {
+   "start": 460.8,
+   "end": 461.8,
+   "text": "log two"
+  },
+  {
+   "start": 462.88,
+   "end": 463.88,
+   "text": "half."
+  },
+  {
+   "start": 469.36,
+   "end": 470.36,
+   "text": "So"
+  },
+  {
+   "start": 473.2,
+   "end": 474.2,
+   "text": "This should be"
+  },
+  {
+   "start": 477.28,
+   "end": 478.64,
+   "text": "just two-thirds."
+  },
+  {
+   "start": 481.6,
+   "end": 486.96,
+   "text": "Because log 2, when you flipped it around,"
+  },
+  {
+   "start": 487.68,
+   "end": 491.68,
+   "text": "it becomes minus log 22, which is 1,"
+  },
+  {
+   "start": 491.84,
+   "end": 496.08,
+   "text": "1 times 2 on 3, the minus cancels off as well."
+  },
+  {
+   "start": 496.08,
+   "end": 498.0,
+   "text": "It just became 2 on 3, right?"
+  },
+  {
+   "start": 503.69,
+   "end": 504.98,
+   "text": "So now I can find"
+  },
+  {
+   "start": 506.33,
+   "end": 507.62,
+   "text": "here what is HX?"
+  },
+  {
+   "start": 507.69,
+   "end": 509.06,
+   "text": "HX we calculated as"
+  },
+  {
+   "start": 509.86,
+   "end": 513.93,
+   "text": "0.9183,"
+  },
+  {
+   "start": 514.17,
+   "end": 519.38,
+   "text": "0.9183 minus 213."
+  },
+  {
+   "start": 526.01,
+   "end": 527.77,
+   "text": "Should give you the same answer."
+  },
+  {
+   "start": 544.34,
+   "end": 547.86,
+   "text": "So those are the only two ways you can calculate a checks, sorry,"
+  },
+  {
+   "start": 547.93,
+   "end": 549.46,
+   "text": "uh mutual information, you know,"
+  },
+  {
+   "start": 549.53,
+   "end": 552.74,
+   "text": "using conditional probability or joint probability,"
+  },
+  {
+   "start": 552.89,
+   "end": 556.01,
+   "text": "or using the fundamental expression"
+  },
+  {
+   "start": 556.98,
+   "end": 559.05,
+   "text": "that we have here."
+  },
+  {
+   "start": 563.63,
+   "end": 565.15,
+   "text": "So that's also valid, right?"
+  },
+  {
+   "start": 565.24,
+   "end": 570.6,
+   "text": "If you know all PXPy and joint probabilities,"
+  },
+  {
+   "start": 570.75,
+   "end": 574.84,
+   "text": "in this case you don't need to know the conditional probability."
+  },
+  {
+   "start": 575.0,
+   "end": 576.84,
+   "text": "You can use this one as well."
+  },
+  {
+   "start": 578.43,
+   "end": 582.12,
+   "text": "But the method die that I showed you you can see pretty straightforward,"
+  },
+  {
+   "start": 582.27,
+   "end": 584.6,
+   "text": "fast, and you can find,"
+  },
+  {
+   "start": 584.67,
+   "end": 587.96,
+   "text": "you know, without a lot of calculations, you can find the mutual information"
+  },
+  {
+   "start": 589.0,
+   "end": 590.75,
+   "text": "using a table like this."
+  },
+  {
+   "start": 590.75,
+   "end": 592.91,
+   "text": "It's pretty easy to understand."
+  },
+  {
+   "start": 592.98,
+   "end": 594.25,
+   "text": "Strand as well."
+  },
+  {
+   "start": 595.76,
+   "end": 596.76,
+   "text": "Yeah?"
+  },
+  {
+   "start": 598.16,
+   "end": 599.16,
+   "text": "All good?"
+  }
+ ]
+}

@@ -42,6 +42,22 @@ SYSTEM_GENERAL = (
 
 SYSTEM = SYSTEM_FOCUSED  # kept for older imports
 
+_CHAT_BASE = (
+    "You are a study assistant for an electrical engineering student. Nothing in their "
+    "course material or textbooks matched this message, so no excerpts are provided. "
+    "If it's casual conversation (a greeting, thanks, checking you're there), reply "
+    "naturally in a sentence or two. Don't mention excerpts, sources or citations, and "
+    "don't invent excerpt numbers. "
+)
+SYSTEM_CHAT_GENERAL = _CHAT_BASE + (
+    "If it's a question, answer briefly from general knowledge and say in one short "
+    "sentence that it isn't from their course material or textbooks."
+)
+SYSTEM_CHAT_FOCUSED = _CHAT_BASE + (
+    "If it's a study question, say in a sentence or two that this unit's material "
+    "doesn't seem to cover it; don't answer from general knowledge."
+)
+
 
 def system_for(res) -> str:
     return SYSTEM_GENERAL if getattr(res, "general", False) else SYSTEM_FOCUSED

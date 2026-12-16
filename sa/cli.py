@@ -29,7 +29,10 @@ def main() -> None:
     s.add_argument("--ocr", action="store_true", help="OCR scanned PDFs (slow)")
     s.add_argument("--only", help="only files whose path contains this text")
     s.add_argument("--formulas", action="store_true",
-                   help="convert equations to LaTeX with docling's formula model (much slower)")
+                   help="standard parser only: convert equations to LaTeX with the formula model (slower)")
+    s.add_argument("--parser", choices=["vlm", "standard"],
+                   help="how PDFs are parsed this run (default PARSER in .env, normally vlm)")
+    s.add_argument("--preset", help="docling VLM preset for every PDF this run, e.g. granite_docling_v2_2b")
 
     s = sub.add_parser("transcribe", help="transcribe lecture recordings with mlx-whisper (Mac)")
     s.add_argument("unit")
@@ -81,7 +84,7 @@ def main() -> None:
     if a.cmd == "ingest":
         from .ingest import ingest
 
-        ingest(a.unit, force=a.force, ocr=a.ocr, only=a.only, formulas=a.formulas)
+        ingest(a.unit, force=a.force, ocr=a.ocr, only=a.only, formulas=a.formulas, parser=a.parser, preset=a.preset)
     elif a.cmd == "transcribe":
         from .transcribe import transcribe
 

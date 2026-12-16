@@ -95,11 +95,37 @@ Each request prints one line in the `study serve` window:
 ```
 14:50:59  study   question  reasoning=low  retrieval 7.9s  first token 12.4s  total 61.0s
 14:51:02  study   task      reasoning=off  total 3.1s
+14:52:10  study   chat      reasoning=off  first token 2.0s  total 4.2s
+14:53:40  study   offtopic  reasoning=low  retrieval 6.8s  score -10.2  first token 3.1s  total 9.5s
 ```
+
+`score` is the best bge-m3 score for the excerpts; use it to tune `OFFTOPIC_BELOW`.
 
 `reasoning=` is what actually arrived from Open WebUI (`default` = nothing was sent,
 so Qwen used its own default), `first token` includes thinking, and `task` lines
 are Open WebUI's background jobs (titles, tags).
+
+## Small talk and off-topic messages (study serve)
+
+Not every message is a course question. `study serve` handles two cases without
+excerpts or a Sources list:
+
+- **Small talk** (`chat` in the log): a message made only of greeting/thanks words,
+  such as "hi", "thanks mate", "wake up", "are you there?" or an emoji. Retrieval is
+  skipped and thinking is turned off (`TASK_REASONING_EFFORT`), even on Study (deep).
+- **Off-topic** (`offtopic`): retrieval runs, but even the best excerpt scores below
+  `OFFTOPIC_BELOW` (default -8). The model answers without excerpts: in general mode
+  from general knowledge, saying it isn't from your material; in focused mode
+  (`study-EGB342`) it just says the unit doesn't seem to cover it. Your thinking
+  level is kept.
+
+"Is X covered?" questions never count as off-topic: their exact-text counts are the
+answer. Short replies like "yes" or "sure" aren't small talk either, since they
+usually mean "go on".
+
+To tune the threshold, watch the `score` in the log: real but badly covered course
+questions should stay above `OFFTOPIC_BELOW`, unrelated ones below it. Set
+`OFFTOPIC_BELOW=-99` to turn the off-topic check off.
 
 ## Overview slides
 
@@ -244,43 +270,62 @@ receives the whole slide. Other folders stay chunk-level, since a tutorial or
 textbook page can hold several unrelated ideas. Change which folders are grouped
 with `PAGE_UNIT_TYPES` in `.env`. No re-ingest needed.
 
-## Equations
+## Parsing and equations
 
-By default, display equations are indexed using the PDF's own text for them. Terms
-and symbols are searchable, but the order can be jumbled (fractions and sums come
-out flattened). `--formulas` runs a formula model to produce proper LaTeX, which the answer
-model reads far better, but it adds a model pass per equation. On a Mac it needs
-the MLX engine, or it falls back to PyTorch on the CPU and takes 10+ minutes per deck:
+Since v17, PDFs (slides, tutorials, textbooks) are parsed by **Granite Docling V2**,
+a vision model that reads each whole page and writes text, tables, display equations
+and inline maths (m(t), f_c, X_n) as LaTeX in reading order. It runs on the Mac through
+MLX. Tested against the old setup:
 
-```bash
-uv pip install -e ".[formulas]"     # adds mlx-vlm
+| | Proakis pp.160-190 | EGB342 Lecture 4 (31 slides) |
+|---|---|---|
+| old (layout + 258M formula model) | 84 equations, 10 broken, 2.6 s/page | 22 equations, 0 broken, 0.8 s/page |
+| V2 500M (default) | 355 equations, 0 broken, ~4.5 s/page | 94 equations, 0 broken, 2.3 s/page |
+| V2 2B | 328 equations, 0 broken, ~16 s/page | not tested |
+
+Which model reads a file:
+
+| File | Parser |
+|---|---|
+| `.pdf` | V2 500M (`VLM_PRESET`) |
+| `.pdf`, `.png`, `.jpg` under a folder named `handwritten` | V2 2B (`VLM_PRESET_HANDWRITTEN`), much better at handwriting |
+| `.pptx`, `.docx`, `.md`, `.html` | old standard pipeline (the VLM reads page images; export to PDF to use it) |
+
+```
+raw_store/EGB342/week_03/handwritten/Tute 3 working.pdf    -> 2B
+raw_store/EGB342/handwritten/week_05/IMG_2041.jpg          -> 2B (week 5)
 ```
 
-The run prints `[docling] Selected MLX engine ...` when it's set up right. If it
-says Transformers instead, mlx-vlm isn't installed (or doesn't support your Python
-version; `uv venv --python 3.13` and reinstall). Time it on one maths-heavy deck
-before running it over everything:
+Each ingest line shows which parser was used, e.g. `[granite_docling_v2_500m]`, and
+every chunk records it in `chunks.jsonl` (`"parser"`).
+
+Close Qwen before a big ingest (`curl http://localhost:8080/unload`). The first run
+downloads each model from Hugging Face. A 900-page textbook takes about 70 minutes
+with the 500M, and docling prints little while it works.
+
+Changing the parser doesn't re-parse anything by itself: use `--force`.
 
 ```bash
-study ingest EGB342 --formulas --force --only Lecture_4
+study ingest EGB342 --force --only week_04          # try one week first
+study ingest EGB342 --force --parser standard        # back to the old pipeline for this run
+study ingest EGB342 --force --only Week4 --preset granite_docling_v2_2b   # one file with the 2B
 ```
 
-**Broken equations.** The formula model sometimes reads only the equation number
-(`( 4 . 2 . 1 6 )`) or starts looping. Those are detected after conversion and
-replaced with the PDF's own text for the equation (the ingest line says how many).
-The cause is usually the crop margin: docling takes 18% extra around each equation,
-which can include the equation number. Compare margins on a few pages first:
+Set `PARSER=standard` in `.env` to go back to the old pipeline everywhere; `--formulas`
+and `FORMULA_MARGIN` then apply as before. In either mode, broken LaTeX (only an
+equation number, or a loop) is replaced with the PDF's own text where there is some,
+and `\i` misreads are fixed to `\pi`.
+
+**Comparing parsers on your own files** before re-ingesting: `formula_test_v3.py` takes
+PDFs or folders and reports equations, broken ones and seconds per page per setup,
+and saves each setup's Markdown in `formula_test_out/<file>/` to read side by side:
 
 ```bash
-python formula_test_v1.py raw_store/library/communications/<book>.pdf \
-    --pages 160-190 --margins 0.18,0.10,0.05 2>/dev/null
+python formula_test_v3.py raw_store/EGB342/week_04 --setups current,granite_docling_v2_500m 2>/dev/null
+python formula_test_v3.py raw_store/library/communications/<book>.pdf --pages 160-190 2>/dev/null
 ```
 
-Then set `FORMULA_MARGIN` in `.env` to the one with the fewest loops/broken
-equations whose equations still look complete, and re-ingest with `--force`.
-
-`--force` is needed for files that are already indexed, since unchanged files are
-otherwise skipped.
+(`formula_test_v1.py` compares crop margins for the old formula model.)
 
 ## Memory on the Mac
 
@@ -314,6 +359,11 @@ Commit `eval/` to git anyway; it's the one thing here you can't regenerate.
 | `RERANK_MODE` | gate | gate / full / off (see Coverage check) |
 | `GATE_TOP` | 3 | slides bge-m3 scores in gate mode |
 | `RERANK_POOL` | 20 | candidates the reranker scores in full mode |
+| `PARSER` | vlm | vlm (Granite Docling V2) or standard (old pipeline) for PDFs |
+| `VLM_PRESET` | granite_docling_v2_500m | docling preset for PDFs |
+| `VLM_PRESET_HANDWRITTEN` | granite_docling_v2_2b | preset for files under `HANDWRITTEN_FOLDERS` |
+| `HANDWRITTEN_FOLDERS` | handwritten | comma-separated folder names that get the handwriting model |
+| `OFFTOPIC_BELOW` | -8.0 | study serve: below this best score, answer without excerpts or sources |
 | `TOP_K` | 5 | chunks sent to the model |
 | `CONTEXT_TOKENS` | 2500 | context budget; about 25-30 s of prefill on your Mac |
 

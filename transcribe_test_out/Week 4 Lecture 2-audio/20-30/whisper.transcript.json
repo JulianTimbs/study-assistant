@@ -1,0 +1,222 @@
+{
+ "audio": "Week 4 Lecture 2-audio.mp3",
+ "model": "whisper",
+ "duration": 600.0,
+ "segments": [
+  {
+   "start": 7.26,
+   "end": 29.58,
+   "text": "Last term is 0, so I can, I do not have to write that. So, this is minus 3 times 3 log 2, one third. So, this comes to around 1.58."
+  },
+  {
+   "start": 31.18,
+   "end": 33.68,
+   "text": "Now, I can find mutual information."
+  },
+  {
+   "start": 54.86,
+   "end": 59.26,
+   "text": "It was 0.9183"
+  },
+  {
+   "start": 59.26,
+   "end": 73.5,
+   "text": "plus 0.9183 minus 1.5850 which gives you around 2516."
+  },
+  {
+   "start": 116.74,
+   "end": 119.24,
+   "text": "Yeah, so the other"
+  },
+  {
+   "start": 119.26,
+   "end": 137.58,
+   "text": "way to calculate Ix is let us say Hx minus conditional entropy, x given y. So how do"
+  },
+  {
+   "start": 137.58,
+   "end": 143.66,
+   "text": "you find this x given y entropy using this table?"
+  },
+  {
+   "start": 182.5,
+   "end": 199.34,
+   "text": "Can you find P x given y? What is P x given y? We show that these you know conditional"
+  },
+  {
+   "start": 199.34,
+   "end": 209.52,
+   "text": "probability expressions. So, from this expression you can see conditional probability is joint"
+  },
+  {
+   "start": 209.52,
+   "end": 215.54,
+   "text": "probability divided by Py. So I can use that relationship."
+  },
+  {
+   "start": 252.58,
+   "end": 254.3,
+   "text": "Can you try to find that?"
+  },
+  {
+   "start": 260.44,
+   "end": 261.2,
+   "text": "You good?"
+  },
+  {
+   "start": 266.08,
+   "end": 276.36,
+   "text": "So, can you find these probabilities? Conditional probability P of X given Y, how do you find"
+  },
+  {
+   "start": 276.36,
+   "end": 290.58,
+   "text": "that. P x y is known, what is P y? We know P of y equals 0, we calculated as 2 third"
+  },
+  {
+   "start": 290.58,
+   "end": 300.98,
+   "text": "and P y equals 1 is 1 third. So, this 2 third P y equals 1 is 1 third."
+  },
+  {
+   "start": 300.98,
+   "end": 311.7,
+   "text": "Now, I can just use this and these probabilities to find the conditional probability. So, this"
+  },
+  {
+   "start": 311.7,
+   "end": 320.68,
+   "text": "should be when x equals 0, y equals 0, Pxy is one third. What about the Py? y equals"
+  },
+  {
+   "start": 320.68,
+   "end": 332.02,
+   "text": "0. What is the probability y has been 0? 2 third. So, it is half. In this case, 1 third"
+  },
+  {
+   "start": 332.02,
+   "end": 341.32,
+   "text": "divided by y equals 1 which is 1 third as well, which is equal to 1. 1 third divided"
+  },
+  {
+   "start": 341.32,
+   "end": 349.34,
+   "text": "by y equals 0 which is 2 third which should be half. This is 0."
+  },
+  {
+   "start": 352.78,
+   "end": 361.2,
+   "text": "Now if I know conditional probability, right, so conditional probability is known, I can"
+  },
+  {
+   "start": 361.2,
+   "end": 375.84,
+   "text": "write the expression for H x given y which is minus, let us look at the expression."
+  },
+  {
+   "start": 377.02,
+   "end": 385.9,
+   "text": "So this expression across both y and x joint probability times log 2 conditional probability."
+  },
+  {
+   "start": 385.9,
+   "end": 391.3,
+   "text": "probability. So, let us say we can get the same answer using that. So, you have to sum"
+  },
+  {
+   "start": 391.3,
+   "end": 405.28,
+   "text": "across all x and y, joint probability log 2, conditional probability x given y. That"
+  },
+  {
+   "start": 405.28,
+   "end": 413.82,
+   "text": "is what we calculated here. These are the values that we need for that. So, let us write"
+  },
+  {
+   "start": 413.82,
+   "end": 437.78,
+   "text": "the expression, one third log 2 half plus one third log 2 1 plus one third log 2 half"
+  },
+  {
+   "start": 438.9,
+   "end": 463.12,
+   "text": "plus 0. So, this is a 0, this is 0. So, 2 times minus 2 times 1 third log 2 half."
+  },
+  {
+   "start": 472.94,
+   "end": 488.7,
+   "text": "This should be just two-third because log two when you flipped it around it become minus"
+  },
+  {
+   "start": 488.7,
+   "end": 496.48,
+   "text": "log two two which is one, one times two on three, the minus cancels off as well, it just"
+  },
+  {
+   "start": 496.48,
+   "end": 497.22,
+   "text": "become 213."
+  },
+  {
+   "start": 503.24,
+   "end": 518.86,
+   "text": "So now I can find here what is HX? HX we calculated as 0.9183 minus 213."
+  },
+  {
+   "start": 525.96,
+   "end": 527.32,
+   "text": "should give you the same answer."
+  },
+  {
+   "start": 544.28,
+   "end": 549.78,
+   "text": "So those are the only two way you can calculate Hx, sorry mutual information, you know using"
+  },
+  {
+   "start": 549.78,
+   "end": 557.36,
+   "text": "conditional probability or joint probability or using the fundamental expression that we"
+  },
+  {
+   "start": 557.94,
+   "end": 568.92,
+   "text": "have here. So that's also valid, right? If you know all p, x, p, y and joint probabilities,"
+  },
+  {
+   "start": 570.48,
+   "end": 576.4,
+   "text": "in this case you don't need to know the conditional probability. You can use this one as well."
+  },
+  {
+   "start": 578.2,
+   "end": 584.86,
+   "text": "But the method that I showed you can see pretty straight forward fast and you can find you"
+  },
+  {
+   "start": 584.86,
+   "end": 589.98,
+   "text": "know without lot of calculations you can find the mutual information using a table like"
+  },
+  {
+   "start": 589.98,
+   "end": 590.36,
+   "text": "this."
+  },
+  {
+   "start": 590.6,
+   "end": 593.68,
+   "text": "It is pretty easy to understand as well."
+  },
+  {
+   "start": 595.56,
+   "end": 596.08,
+   "text": "Yeah?"
+  },
+  {
+   "start": 597.9,
+   "end": 598.56,
+   "text": "All good?"
+  }
+ ]
+}

@@ -71,6 +71,11 @@ GATE_TOP = _int("GATE_TOP", 3)
 GATE_REFUSE = float(os.environ.get("GATE_REFUSE", "-1.5"))  # below: not covered
 GATE_LOW = float(os.environ.get("GATE_LOW", "0.0"))         # below: low confidence
 RERANK_POOL = _int("RERANK_POOL", 20)
+# study serve: when even the best excerpt scores below this, the message is treated
+# as unrelated to the material (small talk, off-topic): no excerpts, no Sources.
+# Real but poorly covered course questions score around -1.5 to -6; keep this well
+# below them. Set to -99 to turn it off. Needs RERANK_MODE gate or full.
+OFFTOPIC_BELOW = float(os.environ.get("OFFTOPIC_BELOW", "-8.0"))
 TOP_K = _int("TOP_K", 5)
 CONTEXT_TOKENS = _int("CONTEXT_TOKENS", 2500)
 CHUNK_TOKENS = _int("CHUNK_TOKENS", 400)
@@ -102,7 +107,23 @@ FORMULA_PRESET = os.environ.get("FORMULA_PRESET", "granite_docling")
 # with formula_test_v1.py before changing it.
 FORMULA_MARGIN = float(os.environ.get("FORMULA_MARGIN", "0.10"))  # 0.10 tested best on Proakis
 
-SUPPORTED_SUFFIXES = {".pdf", ".pptx", ".docx", ".md", ".html"}
+# How PDFs (and images) are parsed at ingest:
+#   vlm      - Granite Docling V2 reads each whole page (text, tables, equations and
+#              inline maths as LaTeX, in reading order). Default since v17.
+#   standard - docling's layout pipeline (the v16 behaviour); `--formulas` adds the
+#              Granite-Docling 258M formula model.
+# .pptx, .docx, .md and .html always use the standard pipeline: the VLM reads page images.
+PARSER = os.environ.get("PARSER", "vlm").lower()
+VLM_PRESET = os.environ.get("VLM_PRESET", "granite_docling_v2_500m")
+# Files under a folder with one of these names (anywhere in the path) use the bigger
+# model, which reads handwriting much better: raw_store/EGB342/week_03/handwritten/...
+VLM_PRESET_HANDWRITTEN = os.environ.get("VLM_PRESET_HANDWRITTEN", "granite_docling_v2_2b")
+HANDWRITTEN_FOLDERS = {
+    f.strip().lower() for f in os.environ.get("HANDWRITTEN_FOLDERS", "handwritten").split(",") if f.strip()
+}
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg"}  # scans/photos of notes; VLM only
+
+SUPPORTED_SUFFIXES = {".pdf", ".pptx", ".docx", ".md", ".html"} | IMAGE_SUFFIXES
 
 # Lecture recordings: `study transcribe` writes <recording>.transcript.json next
 # to each one, and `study ingest` indexes those in time windows.

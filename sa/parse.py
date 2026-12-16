@@ -55,6 +55,40 @@ def _converter(ocr: bool, formulas: bool, margin: float | None = None):
     return DocumentConverter(format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=opts)})
 
 
+@lru_cache(maxsize=2)
+def _vlm_converter(preset: str):
+    """Granite Docling V2 (or another docling VLM preset) reading whole pages.
+    from_preset picks the MLX engine on Apple silicon when mlx-vlm is installed."""
+    from docling.datamodel.base_models import InputFormat
+    from docling.datamodel.pipeline_options import VlmConvertOptions, VlmPipelineOptions
+    from docling.document_converter import DocumentConverter, PdfFormatOption
+    from docling.pipeline.vlm_pipeline import VlmPipeline
+
+    opts = VlmPipelineOptions(vlm_options=VlmConvertOptions.from_preset(preset))
+    formats = {InputFormat.PDF: PdfFormatOption(pipeline_cls=VlmPipeline, pipeline_options=opts)}
+    try:  # photos/scans of notes
+        from docling.document_converter import ImageFormatOption
+
+        formats[InputFormat.IMAGE] = ImageFormatOption(pipeline_cls=VlmPipeline, pipeline_options=opts)
+    except ImportError:
+        pass
+    return DocumentConverter(format_options=formats)
+
+
+def choose_parser(path: Path, parser: str | None = None, preset: str | None = None) -> str:
+    """'standard', or the VLM preset this file is parsed with."""
+    parser = (parser or config.PARSER).lower()
+    suffix = path.suffix.lower()
+    if suffix not in {".pdf"} | config.IMAGE_SUFFIXES:
+        return "standard"
+    if parser == "standard" and suffix == ".pdf":
+        return "standard"
+    if preset:
+        return preset
+    handwritten = any(part.lower() in config.HANDWRITTEN_FOLDERS for part in path.parts[:-1])
+    return config.VLM_PRESET_HANDWRITTEN if handwritten else config.VLM_PRESET
+
+
 def _fill_undecoded_formulas(doc) -> int:
     """docling only writes LaTeX for equations when formula enrichment is on.
     Otherwise it keeps the PDF's own text for the equation in `orig` and
@@ -199,11 +233,17 @@ def parse_transcript(unit: str, unit_dir: Path, path: Path) -> list[dict]:
     return records
 
 
-def parse_file(unit: str, unit_dir: Path, path: Path, ocr: bool = False, formulas: bool = False) -> list[dict]:
+def parse_file(unit: str, unit_dir: Path, path: Path, ocr: bool = False, formulas: bool = False,
+               parser: str | None = None, preset: str | None = None) -> list[dict]:
     if path.name.endswith(".transcript.json"):
         return parse_transcript(unit, unit_dir, path)
     meta = path_metadata(unit_dir, path)
-    doc = _converter(ocr, formulas).convert(str(path)).document
+    used = choose_parser(path, parser, preset)
+    if used == "standard":
+        doc = _converter(ocr, formulas).convert(str(path)).document
+    else:
+        doc = _vlm_converter(used).convert(str(path)).document
+        formulas = True  # the VLM writes LaTeX: clean it up like formula-model output
     _fill_undecoded_formulas(doc)
     if formulas:
         n = _repair_formulas(doc)
@@ -225,9 +265,12 @@ def parse_file(unit: str, unit_dir: Path, path: Path, ocr: bool = False, formula
                 "page_start": pages[0] if pages else 0,
                 "page_end": pages[-1] if pages else 0,
                 "headings": " > ".join(chunk.meta.headings or []),
+                "parser": used,
                 "text": text,
             }
         )
+    if records and used != "standard" and path.suffix.lower() == ".pdf" and not any(r["page_start"] for r in records):
+        print(f"    warning: {used} gave no page numbers for {path.name}; citations won't show pages")
     return records
 
 
